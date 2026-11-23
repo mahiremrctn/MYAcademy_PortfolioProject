@@ -37,6 +37,10 @@ namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
             string? oldImageUrl = null;
             if (existingHeroSection == null)
             {
+                if (imageFile != null)
+                {
+                    heroSection.MainImageUrl = SaveImage(imageFile);
+                }
                 _context.HeroSections.Add(heroSection);
             }
             else
