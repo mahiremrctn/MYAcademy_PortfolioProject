@@ -1,0 +1,42 @@
+﻿@model HeroSection
+@{
+    ViewData["Title"] = "Update Hero Section";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+<div class="container">
+    <h4>Ana Sayfa Hero Bölümü</h4>
+    <form method="post" enctype="multipart/form-data">
+        <div class=" mb-3">
+        <label asp-for="Greeting" class="form-label">Selamlama</label>
+        <input asp-for="Greeting" class="form-control"  placeholder="Örn: Merhaba, ben Mahir "/>
+        <span asp-validation-for="Greeting" class="text-danger"></span>
+    </div>
+    <div class=" mb-3">
+        <label asp-for="Title" class="form-label">Başlık</label>
+        <input asp-for="Title" class="form-control" placeholder="Örn:Mahir Emre Çetin - Junior .Net Developer" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class=" mb-3">
+        <label asp-for="Description" class="form-label">Tanıtım Yazısı</label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label for="imageFile" class="form-label">Profil Fotoğrafı</label>
+            @if(!string.IsNullOrEmpty(Model.MainImageUrl))
+            {
+                <div class="mb-2">
+                    <img src="@Model.MainImageUrl" alt="Profil Fotoğrafı" class="project-thumb " />
+                    <small class="text-muted ms-2">Değiştirmek için yeni bir dosya seçin.</small>
+                </div>
+            }
+            <input type="hidden" asp-for="MainImageUrl"/>
+            <input type="file" class="form-control" id="imageFile" name="imageFile" accept=" .jpg,.jpeg,.png,.webp" />
+            @Html.ValidationMessage("imageFile", null, new { @class = "text-danger" })
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Kaydet</button>
+    </form>
+    </div>
+
+
+    

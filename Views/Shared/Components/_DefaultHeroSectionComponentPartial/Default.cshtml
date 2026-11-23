@@ -53,7 +53,14 @@
             <div class="col-lg-5 reveal-on-scroll is-revealed">
                 <div class="position-relative mx-auto" style="max-width: 440px;">
                     <div class="hero-portrait-frame">
-                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOoGFL_RUXVi18KeTYZHtpMvWTtuGQlha2lSBEJIb3UBD2AHmHUMcwWkQuBFy2Ih2G3UQdItXjfmoP7gBHBbjDYT0TyYqrhY0j_ZslJZF6gFDTY3UEE3z56G-mss_yPIXrKHzkT6NmYtiU0oNmOWhuVL11uNPnRc-VMnSg-ZRgxS00UWdSipCRY2Dwo_lCXz0hBr0-rvvqSsoFJDYHrmyVLWyIbSRsdGcs24JgjX_388FLX_3wUEy8" alt="Murat Yücedağ — Yazılım Geliştiricisi ve Eğitmen" class="hero-portrait-img">
+                        @if(!string.IsNullOrEmpty(ViewBag.mainImageUrl))
+                        {
+                            <img src="@ViewBag.mainImageUrl" alt="@ViewBag.title" class="hero-portrait-img">
+                        }
+                        else
+                        {
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOoGFL_RUXVi18KeTYZHtpMvWTtuGQlha2lSBEJIb3UBD2AHmHUMcwWkQuBFy2Ih2G3UQdItXjfmoP7gBHBbjDYT0TyYqrhY0j_ZslJZF6gFDTY3UEE3z56G-mss_yPIXrKHzkT6NmYtiU0oNmOWhuVL11uNPnRc-VMnSg-ZRgxS00UWdSipCRY2Dwo_lCXz0hBr0-rvvqSsoFJDYHrmyVLWyIbSRsdGcs24JgjX_388FLX_3wUEy8" class="hero-portrait-img">
+                        }
                     </div>
 
                     <!-- Floating Experience Badge -->
