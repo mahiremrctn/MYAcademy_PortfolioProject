@@ -1,0 +1,50 @@
+﻿@using MYAcademy_PortfolioProject.Entities
+@model About
+@{
+    ViewData["Title"] = "Hakkımda Güncelle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+<div class="container">
+    <h4>Hakkımda Bölümü</h4>
+    <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label">Ad Soyad</label>
+            <input asp-for="FullName" class="form-control" placeholder="Örn: Mahir Emre Çetin" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="JobTitle" class="form-label">Unvan</label>
+            <input asp-for="JobTitle" class="form-control" placeholder="Örn: Junior .NET Developer" />
+            <span asp-validation-for="JobTitle" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Bölüm Başlığı</label>
+            <input asp-for="Title" class="form-control" placeholder="Örn: Teknolojiye Tutkuyla Bağlı Bir Yolculuk." />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Tanıtım Yazısı</label>
+            <textarea asp-for="Description" class="form-control" rows="6"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ExperienceYears" class="form-label">Deneyim Yılı</label>
+            <input asp-for="ExperienceYears" class="form-control" min="0" max="60" />
+            <span asp-validation-for="ExperienceYears" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label for="imageFile" class="form-label">Fotoğraf</label>
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="mb-2">
+                    <img src="@Model.ImageUrl" alt="Hakkımda fotoğrafı" class="project-thumb" />
+                    <small class="text-muted ms-2">Değiştirmek için yeni bir dosya seçin.</small>
+                </div>
+            }
+            <input type="hidden" asp-for="ImageUrl" />
+            <input type="file" class="form-control" id="imageFile" name="imageFile" accept=".jpg,.jpeg,.png,.webp" />
+            @Html.ValidationMessage("imageFile", null, new { @class = "text-danger" })
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Kaydet</button>
+    </form>
+</div>
