@@ -1,0 +1,54 @@
+﻿@model List<MYAcademy_PortfolioProject.Entities.Skill>
+<!-- 6. Skills Section -->
+<section id="skills">
+    <div class="container">
+        <div class="section-header text-center mx-auto reveal-on-scroll" style="max-width: 680px;">
+            <div class="eyebrow-badge">
+                <i class="bi bi-stack"></i> TEKNOLOJİ YIĞINIM
+            </div>
+            <h2 class="section-title">
+                Kullandığım Teknolojiler ve Uzmanlık Alanlarım
+            </h2>
+            <p class="section-description mx-auto">
+                Bir fikrin hayata geçirilmesinden ölçeklenebilir bir yazılım ürününe dönüşmesine kadar farklı teknolojilerle çalışıyorum.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var skill in Model)
+            {
+                <div class="col-md-6 col-lg-4 reveal-on-scroll">
+                    <div class="skill-card">
+                        <div class="skill-icon-box">
+                            @if (!string.IsNullOrEmpty(skill.IconUrl))
+                            {
+                                <i class="bi @skill.IconUrl"></i>
+                            }
+                            else
+                            {
+                                <i class="bi bi-stars"></i>
+                            }
+                        </div>
+                        <div class="d-flex justify-content-between align-items-baseline mb-2">
+                            <h3 class="h5 fw-bold mb-0">@skill.Title</h3>
+                            <span class="fw-semibold" style="color: var(--accent-sage-dark);">@skill.Level%</span>
+                        </div>
+                        @if (!string.IsNullOrEmpty(skill.Description))
+                        {
+                            <p class="text-muted small mb-3">@skill.Description</p>
+                        }
+                        <div class="progress" style="height: 8px;" role="progressbar"
+                             aria-label="@skill.Title seviyesi" aria-valuenow="@skill.Level" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width: @skill.Level%; background-color: var(--accent-sage);"></div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (Model.Count == 0)
+        {
+            <p class="text-center text-muted">Henüz yetenek eklenmemiş.</p>
+        }
+    </div>
+</section>

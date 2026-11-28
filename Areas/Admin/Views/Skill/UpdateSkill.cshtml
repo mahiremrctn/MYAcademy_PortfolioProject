@@ -1,0 +1,48 @@
+﻿@model Skill
+@{
+    ViewData["Title"] = "Yetenek Güncelle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+<div class="container">
+    <h4>Yetenek Güncelle</h4>
+    <form method="post">
+        <input type="hidden" asp-for="SkillId" />
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Yetenek Adı</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Level" class="form-label">Seviye (0-100)</label>
+            <input asp-for="Level" class="form-control" min="0" max="100" />
+            <span asp-validation-for="Level" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="IconUrl" class="form-label">İkon Sınıfı</label>
+            <div class="input-group">
+                <span class="input-group-text">
+                    @if (!string.IsNullOrEmpty(Model.IconUrl))
+                    {
+                        <i class="bi @Model.IconUrl"></i>
+                    }
+                    else
+                    {
+                        <i class="bi bi-stars text-muted"></i>
+                    }
+                </span>
+                <input asp-for="IconUrl" class="form-control" placeholder="Örn: bi-code-slash" />
+            </div>
+            <small class="text-muted">
+                İkon adlarını <a href="https://icons.getbootstrap.com" target="_blank" rel="noopener">icons.getbootstrap.com</a> adresinden bulabilirsiniz. Boş bırakılırsa varsayılan ikon gösterilir.
+            </small>
+            <span asp-validation-for="IconUrl" class="text-danger d-block"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Açıklama (isteğe bağlı)</label>
+            <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Güncelle</button>
+        <a asp-action="SkillList" class="btn btn-secondary mt-3">Vazgeç</a>
+    </form>
+</div>
