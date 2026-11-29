@@ -1,0 +1,49 @@
+﻿@model Education
+@{
+    ViewData["Title"] = "Eğitim Ekle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+<div class="container">
+    <h4>Yeni Eğitim</h4>
+    <form method="post">
+        <div class="mb-3">
+            <label asp-for="Degree" class="form-label">Derece</label>
+            <input asp-for="Degree" class="form-control" placeholder="Örn: Lisans, Yüksek Lisans, Sertifika" />
+            <span asp-validation-for="Degree" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Department" class="form-label">Bölüm / Program</label>
+            <input asp-for="Department" class="form-control" placeholder="Örn: Bilgisayar Mühendisliği" />
+            <span asp-validation-for="Department" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="SchoolName" class="form-label">Okul</label>
+            <input asp-for="SchoolName" class="form-control" placeholder="Örn: Anadolu Üniversitesi" />
+            <span asp-validation-for="SchoolName" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="StartDate" class="form-label">Başlangıç Tarihi</label>
+                <input asp-for="StartDate" class="form-control" />
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="EndDate" class="form-label">Bitiş Tarihi</label>
+                <input asp-for="EndDate" class="form-control" />
+                <small class="text-muted">Hâlâ devam ediyorsanız boş bırakın.</small>
+                <span asp-validation-for="EndDate" class="text-danger d-block"></span>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Açıklama (isteğe bağlı)</label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label">Aktif (ana sayfada göster)</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+        <a asp-action="EducationList" class="btn btn-secondary">Vazgeç</a>
+    </form>
+</div>

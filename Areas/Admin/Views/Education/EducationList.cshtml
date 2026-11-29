@@ -1,0 +1,65 @@
+﻿@model List<Education>
+@{
+    ViewData["Title"] = "Eğitimler";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+<div class="container">
+    <br />
+    <a asp-action="CreateEducation" class="fab-add" title="Yeni Eğitim Ekle" aria-label="Yeni Eğitim Ekle">
+        <i class="bi bi-plus-lg"></i>
+    </a>
+    <table class="table table-bordered">
+        <tr>
+            <th>#</th>
+            <th>Derece</th>
+            <th>Bölüm</th>
+            <th>Okul</th>
+            <th>Tarih Aralığı</th>
+            <th>Durum</th>
+            <th>İşlemler</th>
+        </tr>
+        @foreach (var education in Model)
+        {
+            <tr>
+                <td>@education.EducationId</td>
+                <td>@education.Degree</td>
+                <td>@education.Department</td>
+                <td>@education.SchoolName</td>
+                <td>
+                    @education.StartDate?.ToString("dd.MM.yyyy") –
+                    @if (education.EndDate == null)
+                    {
+                        <span class="badge bg-info-subtle text-dark">Devam ediyor</span>
+                    }
+                    else
+                    {
+                        @education.EndDate?.ToString("dd.MM.yyyy")
+                    }
+                </td>
+                <td>
+                    @if (education.IsActive)
+                    {
+                        <span class="badge bg-success">Aktif</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Pasif</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="UpdateEducation" asp-route-id="@education.EducationId" class="btn btn-sm btn-success">Güncelle</a>
+                    <form asp-action="DeleteEducation" asp-route-id="@education.EducationId" method="post" style="display:inline;"
+                          class="delete-form" data-message="Bu eğitim bilgisi kalıcı olarak silinecek.">
+                        <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (Model.Count == 0)
+        {
+            <tr>
+                <td colspan="7" class="text-center text-muted">Henüz eğitim bilgisi eklenmemiş.</td>
+            </tr>
+        }
+    </table>
+</div>

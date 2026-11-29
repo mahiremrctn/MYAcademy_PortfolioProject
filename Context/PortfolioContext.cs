@@ -19,5 +19,6 @@ namespace MYAcademy_PortfolioProject.Context
         public DbSet<Project> Projects { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<About> Abouts { get; set; }
+        public DbSet<Education> Educations { get; set; }
     }
 }
