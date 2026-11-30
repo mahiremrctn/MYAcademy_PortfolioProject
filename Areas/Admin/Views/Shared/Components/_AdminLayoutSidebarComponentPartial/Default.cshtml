@@ -1,4 +1,7 @@
-﻿<aside class="admin-sidebar" id="adminSidebar">
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<aside class="admin-sidebar" id="adminSidebar">
     <!-- Brand Header -->
     <div class="sidebar-header">
         <div class="brand-mark">
@@ -15,91 +18,92 @@
         <div class="menu-section-label">Menü</div>
         <ul class="sidebar-nav">
             <li>
-                <a href="#" class="sidebar-link">
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="sidebar-link @(currentController == "Dashboard" ? "active" : "")">
                     <i class="bi bi-grid-1x2"></i>
                     <span>Dashboard</span>
                 </a>
             </li>
             <li>
-                <a href="#" class="sidebar-link">
+                <a asp-area="Admin" asp-controller="HeroSection" asp-action="UpdateHeroSection" class="sidebar-link @(currentController == "HeroSection" ? "active" : "")">
+                    <i class="bi bi-house"></i>
+                    <span>Ana Sayfa</span>
+                </a>
+            </li>
+            <li>
+                <a asp-area="Admin" asp-controller="About" asp-action="UpdateAbout" class="sidebar-link @(currentController == "About" ? "active" : "")">
                     <i class="bi bi-person"></i>
                     <span>Hakkımda</span>
                 </a>
             </li>
             <li>
-                <a href="#" class="sidebar-link">
+                <a asp-area="Admin" asp-controller="Skill" asp-action="SkillList" class="sidebar-link @(currentController == "Skill" ? "active" : "")">
                     <i class="bi bi-stars"></i>
                     <span>Yeteneklerim</span>
                 </a>
             </li>
             <li>
-                <a href="#" class="sidebar-link active">
+                <a asp-area="Admin" asp-controller="Experience" asp-action="ExperienceList" class="sidebar-link @(currentController == "Experience" ? "active" : "")">
                     <i class="bi bi-journal-bookmark-fill"></i>
                     <span>Deneyimlerim</span>
-                    <span class="badge-count">4</span>
                 </a>
             </li>
             <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-code-slash"></i>
-                    <span>Projelerim</span>
-                </a>
-            </li>
-            <li>
-                <a href="#" class="sidebar-link">
+                <a asp-area="Admin" asp-controller="Education" asp-action="EducationList" class="sidebar-link @(currentController == "Education" ? "active" : "")">
                     <i class="bi bi-mortarboard"></i>
                     <span>Eğitim</span>
                 </a>
             </li>
             <li>
-                <a href="#" class="sidebar-link">
+                <a asp-area="Admin" asp-controller="Project" asp-action="ProjectList" class="sidebar-link @(currentController == "Project" ? "active" : "")">
+                    <i class="bi bi-code-slash"></i>
+                    <span>Projelerim</span>
+                </a>
+            </li>
+            <li>
+                <a asp-area="Admin" asp-controller="Category" asp-action="CategoryList" class="sidebar-link @(currentController == "Category" ? "active" : "")">
+                    <i class="bi bi-tags"></i>
+                    <span>Kategoriler</span>
+                </a>
+            </li>
+            <li>
+                <a asp-area="Admin" asp-controller="Contact" asp-action="UpdateContact" class="sidebar-link @(currentController == "Contact" ? "active" : "")">
                     <i class="bi bi-envelope"></i>
                     <span>İletişim</span>
                 </a>
             </li>
             <li>
-                <a href="#" class="sidebar-link">
+                <a asp-area="Admin" asp-controller="SocialMedia" asp-action="SocialMediaList" class="sidebar-link @(currentController == "SocialMedia" ? "active" : "")">
+                    <i class="bi bi-share"></i>
+                    <span>Sosyal Medya</span>
+                </a>
+            </li>
+            <li>
+                <a asp-area="Admin" asp-controller="Message" asp-action="MessageList" class="sidebar-link @(currentController == "Message" ? "active" : "")">
                     <i class="bi bi-inbox"></i>
                     <span>Gelen Mesajlar</span>
                 </a>
             </li>
-            <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-gear"></i>
-                    <span>Ayarlar</span>
-                </a>
-            </li>
-
         </ul>
 
-        <div class="menu-section-label mt-4">Sistem & Bağlantı</div>
+        <div class="menu-section-label mt-4">Site</div>
         <ul class="sidebar-nav">
             <li>
-                <a href="#" class="sidebar-link">
+                <a asp-area="" asp-controller="Default" asp-action="Index" target="_blank" class="sidebar-link">
                     <i class="bi bi-box-arrow-up-right"></i>
                     <span>Siteyi Önizle</span>
-                </a>
-            </li>
-            <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-file-earmark-code"></i>
-                    <span>ASP.NET API</span>
                 </a>
             </li>
         </ul>
     </div>
 
-    <!-- Admin User / Logout Footer -->
+    <!-- Admin User Footer -->
     <div class="sidebar-footer">
         <div class="admin-user-card">
-            <div class="user-avatar-circle">AK</div>
+            <div class="user-avatar-circle">MÇ</div>
             <div class="user-info">
-                <div class="user-name">Admin Kullanıcı</div>
+                <div class="user-name">Mahir Emre Çetin</div>
                 <div class="user-role">İçerik Yöneticisi</div>
             </div>
-            <button class="btn-logout" title="Çıkış Yap" id="btnLogout">
-                <i class="bi bi-box-arrow-right"></i>
-            </button>
         </div>
     </div>
 </aside>

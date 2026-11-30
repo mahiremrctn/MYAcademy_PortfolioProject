@@ -1,0 +1,55 @@
+﻿@model List<SocialMedia>
+@{
+    ViewData["Title"] = "Sosyal Medya";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+<div class="container">
+    <br />
+    <a asp-action="CreateSocialMedia" class="fab-add" title="Yeni Hesap Ekle" aria-label="Yeni Hesap Ekle">
+        <i class="bi bi-plus-lg"></i>
+    </a>
+    <table class="table table-bordered">
+        <tr>
+            <th>#</th>
+            <th>İkon</th>
+            <th>Platform</th>
+            <th>Adres</th>
+            <th>Durum</th>
+            <th>İşlemler</th>
+        </tr>
+        @foreach (var socialMedia in Model)
+        {
+            <tr>
+                <td>@socialMedia.SocialMediaId</td>
+                <td><i class="bi @socialMedia.IconClass fs-5"></i></td>
+                <td>@socialMedia.Name</td>
+                <td>
+                    <a href="@socialMedia.Url" target="_blank" rel="noopener noreferrer">@socialMedia.Url</a>
+                </td>
+                <td>
+                    @if (socialMedia.IsActive)
+                    {
+                        <span class="badge bg-success">Aktif</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Pasif</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="UpdateSocialMedia" asp-route-id="@socialMedia.SocialMediaId" class="btn btn-sm btn-success">Güncelle</a>
+                    <form asp-action="DeleteSocialMedia" asp-route-id="@socialMedia.SocialMediaId" method="post" style="display:inline;"
+                          class="delete-form" data-message="Bu sosyal medya hesabı kalıcı olarak silinecek.">
+                        <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        @if (Model.Count == 0)
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">Henüz sosyal medya hesabı eklenmemiş.</td>
+            </tr>
+        }
+    </table>
+</div>

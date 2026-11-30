@@ -1,32 +1,54 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MYAcademy_PortfolioProject.Context;
 using MYAcademy_PortfolioProject.Entities;
+
 namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
 {
     [Area("Admin")]
     public class ContactController : Controller
     {
         private readonly PortfolioContext _context;
+
         public ContactController(PortfolioContext context)
         {
             _context = context;
         }
-        public IActionResult ContactList()
-        {
-            var values = _context.Contacts.ToList();
-            return View(values);
-        }
+
         [HttpGet]
-        public IActionResult CreateContact()
+        public IActionResult UpdateContact()
         {
-            return View();
+            var contact = _context.Contacts.FirstOrDefault();
+            if (contact == null)
+            {
+                contact = new Contact();
+            }
+            return View(contact);
         }
+
         [HttpPost]
-        public IActionResult CreateContact(Contact contact)
+        [ValidateAntiForgeryToken]
+        public IActionResult UpdateContact(Contact contact)
         {
-            _context.Contacts.Add(contact);
+            if (!ModelState.IsValid)
+            {
+                return View(contact);
+            }
+            var existingContact = _context.Contacts.FirstOrDefault();
+            if (existingContact == null)
+            {
+                _context.Contacts.Add(contact);
+            }
+            else
+            {
+                existingContact.Title = contact.Title;
+                existingContact.Description = contact.Description;
+                existingContact.Email = contact.Email;
+                existingContact.Location = contact.Location;
+                existingContact.PhoneNumber = contact.PhoneNumber;
+            }
             _context.SaveChanges();
-            return RedirectToAction("ContactList");
+            TempData["SuccessMessage"] = "İletişim bilgileri güncellendi.";
+            return RedirectToAction("UpdateContact");
         }
     }
 }

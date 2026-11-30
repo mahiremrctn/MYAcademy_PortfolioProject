@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MYAcademy_PortfolioProject.Context;
-using MYAcademy_PortfolioProject.Entities;
 
 namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
 {
@@ -8,47 +7,54 @@ namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
     public class MessageController : Controller
     {
         private readonly PortfolioContext _context;
+
         public MessageController(PortfolioContext context)
         {
             _context = context;
         }
+
         public IActionResult MessageList()
         {
-            var values = _context.Messages.ToList();
-            return View(values);
+            var messages = _context.Messages
+                .OrderByDescending(m => m.SendDate)
+                .ToList();
+            return View(messages);
         }
-        [HttpGet]
-        public IActionResult CreateMessage()
-        {
-            return View();
-        }
+
         [HttpPost]
-        public IActionResult CreateMessage(Message message)
+        [ValidateAntiForgeryToken]
+        public IActionResult ToggleReadStatus(int id)
         {
-            message.SendDate = DateTime.Now;
-            message.IsRead = false;
-            _context.Messages.Add(message);
+            var message = _context.Messages.Find(id);
+            if (message == null)
+            {
+                return NotFound();
+            }
+            message.IsRead = !message.IsRead;
             _context.SaveChanges();
+            if (message.IsRead)
+            {
+                TempData["SuccessMessage"] = "Mesaj okundu olarak işaretlendi.";
+            }
+            else
+            {
+                TempData["SuccessMessage"] = "Mesaj okunmadı olarak işaretlendi.";
+            }
             return RedirectToAction("MessageList");
         }
-        [HttpGet]
-        public IActionResult UpdateMessage(int id)
-        {
-            var value = _context.Messages.Find(id);
-            return View(value);
-        }
+
         [HttpPost]
-        public IActionResult UpdateMessage(Message message)
-        {
-            _context.Messages.Update(message);
-            _context.SaveChanges();
-            return RedirectToAction("MessageList");
-        }
+        [ValidateAntiForgeryToken]
         public IActionResult DeleteMessage(int id)
         {
-            var value = _context.Messages.Find(id);
-            _context.Messages.Remove(value);
+            var message = _context.Messages.Find(id);
+            if (message == null)
+            {
+                return NotFound();
+            }
+            _context.Messages.Remove(message);
             _context.SaveChanges();
+            TempData["SuccessMessage"] = "Mesaj başarıyla silindi.";
             return RedirectToAction("MessageList");
         }
     }

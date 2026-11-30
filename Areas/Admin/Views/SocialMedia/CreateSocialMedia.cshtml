@@ -1,0 +1,39 @@
+﻿@model SocialMedia
+@{
+    ViewData["Title"] = "Sosyal Medya Ekle";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+<div class="container">
+    <h4>Yeni Sosyal Medya Hesabı</h4>
+    <form method="post">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Platform Adı</label>
+            <input asp-for="Name" class="form-control" placeholder="Örn: GitHub" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Url" class="form-label">Profil Adresi</label>
+            <input asp-for="Url" class="form-control" placeholder="https://github.com/kullaniciadi" />
+            <small class="text-muted">Adres https:// ile başlamalıdır.</small>
+            <span asp-validation-for="Url" class="text-danger d-block"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="IconClass" class="form-label">İkon Sınıfı</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi @Model.IconClass"></i></span>
+                <input asp-for="IconClass" class="form-control" placeholder="Örn: bi-github" />
+            </div>
+            <small class="text-muted">
+                Örnekler: bi-github, bi-linkedin, bi-youtube, bi-instagram, bi-twitter-x. Tüm ikonlar:
+                <a href="https://icons.getbootstrap.com" target="_blank" rel="noopener">icons.getbootstrap.com</a>
+            </small>
+            <span asp-validation-for="IconClass" class="text-danger d-block"></span>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label">Aktif (sitede göster)</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+        <a asp-action="SocialMediaList" class="btn btn-secondary">Vazgeç</a>
+    </form>
+</div>

@@ -14,10 +14,13 @@ namespace MYAcademy_PortfolioProject.NewFolder.ViewComponents.DefaultViewCompone
         public IViewComponentResult Invoke()
         {
             var value = _context.HeroSections.FirstOrDefault();
-            ViewBag.greeting = value.Greeting;
-            ViewBag.title = value.Title;
-            ViewBag.description = value.Description;
-            ViewBag.mainImageUrl = value.MainImageUrl;
+            if (value != null)
+            {
+                ViewBag.greeting = value.Greeting;
+                ViewBag.title = value.Title;
+                ViewBag.description = value.Description;
+                ViewBag.mainImageUrl = value.MainImageUrl;
+            }
             return View();
         }
     }
