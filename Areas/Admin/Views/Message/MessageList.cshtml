@@ -4,7 +4,15 @@
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
 <div class="container">
-    <br />
+    <form asp-action="MessageList" method="get" class="d-flex gap-2 mb-3">
+        <input type="text" name="search" value="@ViewBag.Search" class="form-control"
+               placeholder="Ad, e-posta, konu veya mesaj içinde ara..." />
+        <button type="submit" class="btn btn-primary">Ara</button>
+        @if (ViewBag.Search != null)
+        {
+            <a asp-action="MessageList" class="btn btn-outline-secondary">Temizle</a>
+        }
+    </form>
     <table class="table table-bordered align-middle">
         <tr>
             <th>#</th>
@@ -44,6 +52,10 @@
                     }
                 </td>
                 <td>
+                    <button type="button" class="btn btn-sm btn-outline-primary"
+                            data-bs-toggle="modal" data-bs-target="#messageModal-@message.MessageId">
+                        Oku
+                    </button>
                     <form asp-action="ToggleReadStatus" asp-route-id="@message.MessageId" method="post" style="display:inline;">
                         <button type="submit" class="btn btn-sm btn-outline-secondary">
                             @(message.IsRead ? "Okunmadı Yap" : "Okundu Yap")
@@ -59,8 +71,41 @@
         @if (Model.Count == 0)
         {
             <tr>
-                <td colspan="6" class="text-center text-muted">Henüz mesaj yok.</td>
+                <td colspan="6" class="text-center text-muted">
+                    @(ViewBag.Search != null ? "Aramanla eşleşen mesaj bulunamadı." : "Henüz mesaj yok.")
+                </td>
             </tr>
         }
     </table>
+    @foreach (var message in Model)
+    {
+        <div class="modal fade" id="messageModal-@message.MessageId" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            @(string.IsNullOrEmpty(message.Subject) ? "(Konusuz)" : message.Subject)
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-1"><strong>Gönderen:</strong> @message.SenderName</div>
+                        <div class="mb-1"><strong>E-posta:</strong> <a href="mailto:@message.SenderEmail">@message.SenderEmail</a></div>
+                        <div class="mb-3"><strong>Tarih:</strong> @message.SendDate.ToString("dd.MM.yyyy HH:mm")</div>
+                        <hr />
+                        <p class="mb-0 text-break" style="white-space: pre-line;">@message.MessageDetail</p>
+                    </div>
+                    <div class="modal-footer">
+                        @if (!message.IsRead)
+                        {
+                            <form asp-action="ToggleReadStatus" asp-route-id="@message.MessageId" method="post">
+                                <button type="submit" class="btn btn-success">Okundu Olarak İşaretle</button>
+                            </form>
+                        }
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 </div>

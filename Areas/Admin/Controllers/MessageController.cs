@@ -13,11 +13,15 @@ namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
             _context = context;
         }
 
-        public IActionResult MessageList()
+        public IActionResult MessageList(string? search)
         {
-            var messages = _context.Messages
-                .OrderByDescending(m => m.SendDate)
-                .ToList();
+            var query = _context.Messages.AsQueryable();
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(m => m.SenderName.Contains(search) || m.SenderEmail.Contains(search) || m.Subject!= null && m.Subject.Contains(search) || m.MessageDetail.Contains(search));
+            }
+            var messages = query.OrderByDescending(m => m.SendDate).ToList();
+            ViewBag.Search = search;
             return View(messages);
         }
 

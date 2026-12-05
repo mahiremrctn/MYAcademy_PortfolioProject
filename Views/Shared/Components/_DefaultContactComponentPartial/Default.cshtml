@@ -70,30 +70,42 @@
             <!-- Right Column: Form -->
             <div class="col-lg-7 ps-lg-5 reveal-on-scroll">
                 <div class="bg-white p-4 p-md-5 rounded-4 border shadow-sm">
-                    <form id="contactForm" onsubmit="event.preventDefault(); validateForm();">
+                    @if (TempData["ContactSuccess"] != null)
+                    {
+                        <div class="alert alert-success small">
+                            <i class="bi bi-check-circle me-1"></i> @TempData["ContactSuccess"]
+                        </div>
+                    }
+                    @if (TempData["ContactError"] != null)
+                    {
+                        <div class="alert alert-danger small">
+                            <i class="bi bi-exclamation-triangle me-1"></i> @TempData["ContactError"]
+                        </div>
+                    }
+
+                    <form asp-controller="Default" asp-action="SendMessage" method="post">
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label for="fullName" class="form-label small fw-semibold">Adınız Soyadınız *</label>
-                                <input type="text" class="form-control form-control-custom" id="fullName" placeholder="Örn: Ahmet Yılmaz" required>
+                                <input type="text" class="form-control form-control-custom" id="fullName" name="SenderName" maxlength="100" placeholder="Örn: Ahmet Yılmaz" required>
                             </div>
                             <div class="col-md-6">
                                 <label for="emailAddr" class="form-label small fw-semibold">E-posta Adresiniz *</label>
-                                <input type="email" class="form-control form-control-custom" id="emailAddr" placeholder="ad@ornek.com" required>
+                                <input type="email" class="form-control form-control-custom" id="emailAddr" name="SenderEmail" maxlength="100" placeholder="ad@ornek.com" required>
                             </div>
                             <div class="col-12">
                                 <label for="subject" class="form-label small fw-semibold">Konu</label>
-                                <input type="text" class="form-control form-control-custom" id="subject" placeholder="Örn: Kurumsal .NET Eğitimi veya Danışmanlık">
+                                <input type="text" class="form-control form-control-custom" id="subject" name="Subject" maxlength="150" placeholder="Örn: İş teklifi veya proje hakkında">
                             </div>
                             <div class="col-12">
                                 <label for="message" class="form-label small fw-semibold">Mesajınız *</label>
-                                <textarea class="form-control form-control-custom" id="message" rows="5" placeholder="Projeniz veya sorunuz hakkında detayları paylaşın..." required></textarea>
+                                <textarea class="form-control form-control-custom" id="message" name="MessageDetail" maxlength="2000" rows="5" placeholder="Projeniz veya sorunuz hakkında detayları paylaşın..." required></textarea>
                             </div>
                             <div class="col-12 pt-2">
                                 <button type="submit" class="btn-sage w-100 justify-content-center py-3 fs-6">
                                     <i class="bi bi-send-fill"></i>
                                     <span>Mesajımı Gönder</span>
                                 </button>
-                                <div id="formFeedback" class="mt-2 text-center small text-muted"></div>
                                 <div class="text-muted text-center small mt-3" style="font-size: 0.78rem;">
                                     <i class="bi bi-shield-check me-1"></i> Gönderilen bilgiler gizlilik ilkeleri doğrultusunda korunmaktadır.
                                 </div>
@@ -101,7 +113,5 @@
                         </div>
                     </form>
                 </div>
-            </div>
-        </div>
     </div>
 </section>

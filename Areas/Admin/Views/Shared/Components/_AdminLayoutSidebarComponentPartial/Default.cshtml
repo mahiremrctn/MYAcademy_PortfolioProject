@@ -81,6 +81,10 @@
                 <a asp-area="Admin" asp-controller="Message" asp-action="MessageList" class="sidebar-link @(currentController == "Message" ? "active" : "")">
                     <i class="bi bi-inbox"></i>
                     <span>Gelen Mesajlar</span>
+                    @if (ViewBag.UnreadCount > 0)
+                    {
+                        <span class="badge-count">@ViewBag.UnreadCount</span>
+                    }
                 </a>
             </li>
         </ul>
