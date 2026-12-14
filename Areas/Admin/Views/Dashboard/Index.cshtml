@@ -1,23 +1,18 @@
-﻿@{
+﻿@model MYAcademy_PortfolioProject.Models.DashboardViewModel
+@{
     ViewData["Title"] = "Dashboard";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 
-    // Dinamik veriler (controller'dan)
-    int total = ViewBag.v1;
-    int unread = ViewBag.v2;
-    int read = ViewBag.v3;
+    // Mesaj sayıları (ViewModel'den)
+    int total = Model.TotalMessageCount;
+    int unread = Model.UnreadMessageCount;
+    int read = Model.ReadMessageCount;
     int rate = total == 0 ? 0 : read * 100 / total;
 
-    // Statik (UI) veriler
+    // Grafik verileri (Adım 11'de dinamik olacak)
     var labels = new[] { "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz" };
     var counts = new[] { 4, 7, 3, 9, 6, 2, 5 };
     int max = counts.Max();
-    var last = new[] {
-        (Name: "Ayşe Yılmaz",  Subject: "Proje teklifi",      Text: "Merhaba, web siteniz için bir teklif almak istiyorum.", Date: "03 Kas, 14:20", IsRead: false),
-        (Name: "Mehmet Kaya",  Subject: "İş birliği",         Text: "Portfolyonuzu inceledim, birlikte çalışmak isteriz.",   Date: "02 Kas, 10:05", IsRead: false),
-        (Name: "Zeynep Demir", Subject: "Teşekkürler",        Text: "Geçen haftaki görüşme için teşekkür ederim.",            Date: "01 Kas, 18:42", IsRead: true),
-        (Name: "Can Öztürk",   Subject: "Staj başvurusu",     Text: "Ekibinizde staj imkânı olup olmadığını öğrenmek isterim.", Date: "31 Eki, 09:15", IsRead: true)
-    };
 }
 
 <style>
@@ -236,7 +231,29 @@
             </div>
         }
     </div>
-
+    <!-- İçerik sayıları -->
+    <div class="row g-4 mb-4">
+        @{
+            var contentStats = new[] {
+                (Val: Model.ProjectCount,    Lbl: "Proje",   Icon: "bi-code-slash",            Cls: "c-green"),
+                (Val: Model.SkillCount,      Lbl: "Yetenek", Icon: "bi-stars",                 Cls: "c-blue"),
+                (Val: Model.ExperienceCount, Lbl: "Deneyim", Icon: "bi-journal-bookmark-fill", Cls: "c-rose"),
+                (Val: Model.EducationCount,  Lbl: "Eğitim",  Icon: "bi-mortarboard",           Cls: "c-green")
+                };
+        }
+        @foreach (var s in contentStats)
+        {
+            <div class="col-6 col-md-3">
+                <div class="db-card stat">
+                    <div class="stat-icon @s.Cls"><i class="bi @s.Icon"></i></div>
+                    <div>
+                        <div class="stat-val">@s.Val</div>
+                        <div class="stat-lbl">@s.Lbl</div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
     <div class="row g-4 mb-4">
         <!-- Haftalık grafik (statik) -->
         <div class="col-xl-8">
@@ -275,15 +292,16 @@
             <a asp-area="Admin" asp-controller="Message" asp-action="MessageList" class="small text-decoration-none" style="color:var(--g)">Tümünü gör →</a>
         </div>
 
-        @foreach (var m in last)
+        @foreach (var m in Model.LastMessages)
         {
             <div class="msg-row">
-                <div class="avatar">@m.Name.Substring(0, 1)</div>
+                <div class="avatar">@m.SenderName.Substring(0, 1).ToUpper()</div>
                 <div class="msg-body">
-                    <strong>@m.Name</strong> · <span class="small">@m.Subject</span>
-                    <p>@m.Text</p>
+                    <strong>@m.SenderName</strong> ·
+                    <span class="small">@(string.IsNullOrEmpty(m.Subject) ? "(Konusuz)" : m.Subject)</span>
+                    <p>@m.MessageDetail</p>
                 </div>
-                <small class="text-muted d-none d-md-block">@m.Date</small>
+                <small class="text-muted d-none d-md-block">@m.SendDate.ToString("dd.MM.yyyy HH:mm")</small>
                 @if (m.IsRead)
                 {
                     <span class="badge-soft c-blue">Okundu</span>
@@ -293,6 +311,10 @@
                     <span class="badge-soft c-rose">Yeni</span>
                 }
             </div>
+        }
+        @if (Model.LastMessages.Count == 0)
+        {
+            <p class="text-muted small mb-0">Henüz mesaj yok.</p>
         }
     </div>
 </div>

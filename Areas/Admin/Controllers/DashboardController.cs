@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using MYAcademy_PortfolioProject.Models;
+using Microsoft.AspNetCore.Mvc;
 using MYAcademy_PortfolioProject.Context;
 
 namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
@@ -13,10 +14,40 @@ namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
         }
         public IActionResult Index()
         {
-            ViewBag.v1 = _context.Messages.Count();
-            ViewBag.v2 = _context.Messages.Where(x => x.IsRead == false).Count();
-            ViewBag.v3 = _context.Messages.Where(x => x.IsRead == true).Count();
-            return View();
+            var model = new DashboardViewModel
+            {
+                TotalMessageCount = _context.Messages.Count(),
+                UnreadMessageCount = _context.Messages.Count(m => !m.IsRead),
+                ReadMessageCount = _context.Messages.Count(m => m.IsRead),
+
+                ProjectCount = _context.Projects.Count(),
+                SkillCount = _context.Skills.Count(),
+                ExperienceCount = _context.Experiences.Count(),
+                EducationCount = _context.Educations.Count(),
+
+                LastMessages = _context.Messages
+                    .OrderByDescending(m => m.SendDate)
+                    .Take(5)
+                    .ToList()
+            };
+            var startDate = DateTime.Today.AddDays(-6);
+
+            var dailyCounts = _context.Messages
+                .Where(m => m.SendDate >= startDate)
+                .GroupBy(m => m.SendDate.Date)
+                .Select(g => new { Day = g.Key, Count = g.Count() })
+                .ToList();
+
+            for (int i = 0; i < 7; i++)
+            {
+                var day = startDate.AddDays(i);
+                var found = dailyCounts.FirstOrDefault(d => d.Day == day);
+
+                model.DayLabels.Add(day.ToString("dd.MM"));
+                model.DayCounts.Add(found == null ? 0 : found.Count);
+            }
+
+            return View(model);
         }
     }
 }
