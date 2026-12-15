@@ -9,10 +9,10 @@
     int read = Model.ReadMessageCount;
     int rate = total == 0 ? 0 : read * 100 / total;
 
-    // Grafik verileri (Adım 11'de dinamik olacak)
-    var labels = new[] { "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz" };
-    var counts = new[] { 4, 7, 3, 9, 6, 2, 5 };
-    int max = counts.Max();
+    // Grafik verileri (ViewModel'den, son 7 gün)
+    var labels = Model.DayLabels;
+    var counts = Model.DayCounts;
+    int max = counts.Max() == 0 ? 1 : counts.Max();
 }
 
 <style>
@@ -236,6 +236,7 @@
         @{
             var contentStats = new[] {
                 (Val: Model.ProjectCount,    Lbl: "Proje",   Icon: "bi-code-slash",            Cls: "c-green"),
+                (Val: Model.ActiveProjectCount, Lbl: "Aktif Proje", Icon: "bi-eye", Cls: "c-blue"),
                 (Val: Model.SkillCount,      Lbl: "Yetenek", Icon: "bi-stars",                 Cls: "c-blue"),
                 (Val: Model.ExperienceCount, Lbl: "Deneyim", Icon: "bi-journal-bookmark-fill", Cls: "c-rose"),
                 (Val: Model.EducationCount,  Lbl: "Eğitim",  Icon: "bi-mortarboard",           Cls: "c-green")
@@ -243,7 +244,7 @@
         }
         @foreach (var s in contentStats)
         {
-            <div class="col-6 col-md-3">
+            <div class="col-6 col-md">
                 <div class="db-card stat">
                     <div class="stat-icon @s.Cls"><i class="bi @s.Icon"></i></div>
                     <div>
@@ -253,6 +254,18 @@
                 </div>
             </div>
         }
+    </div>
+    <!-- Hızlı erişim -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a asp-controller="Project" asp-action="CreateProject" class="btn btn-success">
+            <i class="bi bi-plus-lg me-1"></i> Yeni Proje Ekle
+        </a>
+        <a asp-controller="Message" asp-action="MessageList" class="btn btn-outline-secondary">
+            <i class="bi bi-inbox me-1"></i> Mesajları Gör
+        </a>
+        <a asp-area="" asp-controller="Default" asp-action="Index" target="_blank" class="btn btn-outline-secondary">
+            <i class="bi bi-box-arrow-up-right me-1"></i> Siteyi Önizle
+        </a>
     </div>
     <div class="row g-4 mb-4">
         <!-- Haftalık grafik (statik) -->
@@ -284,7 +297,62 @@
             </div>
         </div>
     </div>
+    <div class="row g-4 mb-4">
+        <!-- Kategori özeti -->
+        <div class="col-lg-6">
+            <div class="db-card">
+                <div class="db-title">Kategori Özeti <small>Kategori başına proje</small></div>
+                @foreach (var c in Model.CategorySummaries)
+                {
+                    int percent = Model.ProjectCount == 0 ? 0 : c.ProjectCount * 100 / Model.ProjectCount;
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>@c.CategoryName</span>
+                            <strong>@c.ProjectCount proje</strong>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar" style="width: @percent%; background: var(--g);"></div>
+                        </div>
+                    </div>
+                }
+                @if (Model.CategorySummaries.Count == 0)
+                {
+                    <p class="text-muted small mb-0">Henüz proje yok.</p>
+                }
+            </div>
+        </div>
 
+        <!-- Son eklenen projeler -->
+        <div class="col-lg-6">
+            <div class="db-card">
+                <div class="db-title">
+                    Son Eklenen Projeler
+                    <a asp-controller="Project" asp-action="ProjectList" class="small text-decoration-none" style="color:var(--g)">Tümünü gör →</a>
+                </div>
+                @foreach (var p in Model.LastProjects)
+                {
+                    <div class="msg-row">
+                        <div class="msg-body">
+                            <strong>@p.ProjectTitle</strong>
+                            <p>@p.Category?.CategoryName · @p.CreatedDate.ToString("dd.MM.yyyy")</p>
+                        </div>
+                        @if (p.IsActive)
+                        {
+                            <span class="badge-soft c-green">Aktif</span>
+                        }
+                        else
+                        {
+                            <span class="badge-soft c-rose">Pasif</span>
+                        }
+                    </div>
+                }
+                @if (Model.LastProjects.Count == 0)
+                {
+                    <p class="text-muted small mb-0">Henüz proje yok.</p>
+                }
+            </div>
+        </div>
+    </div>
     <!-- Son mesajlar (statik) -->
     <div class="db-card">
         <div class="db-title">

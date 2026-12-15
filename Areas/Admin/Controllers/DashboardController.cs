@@ -1,6 +1,7 @@
 ﻿using MYAcademy_PortfolioProject.Models;
 using Microsoft.AspNetCore.Mvc;
 using MYAcademy_PortfolioProject.Context;
+using Microsoft.EntityFrameworkCore;
 
 namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
 {
@@ -21,6 +22,7 @@ namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
                 ReadMessageCount = _context.Messages.Count(m => m.IsRead),
 
                 ProjectCount = _context.Projects.Count(),
+                ActiveProjectCount = _context.Projects.Count(p => p.IsActive),
                 SkillCount = _context.Skills.Count(),
                 ExperienceCount = _context.Experiences.Count(),
                 EducationCount = _context.Educations.Count(),
@@ -28,7 +30,22 @@ namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
                 LastMessages = _context.Messages
                     .OrderByDescending(m => m.SendDate)
                     .Take(5)
-                    .ToList()
+                    .ToList(),
+                CategorySummaries = _context.Projects
+    .GroupBy(p => p.Category!.CategoryName)
+    .Select(g => new CategoryProjectCount
+    {
+        CategoryName = g.Key,
+        ProjectCount = g.Count()
+    })
+    .OrderByDescending(c => c.ProjectCount)
+    .ToList(),
+
+                LastProjects = _context.Projects
+    .Include(p => p.Category)
+    .OrderByDescending(p => p.CreatedDate)
+    .Take(3)
+    .ToList()
             };
             var startDate = DateTime.Today.AddDays(-6);
 
