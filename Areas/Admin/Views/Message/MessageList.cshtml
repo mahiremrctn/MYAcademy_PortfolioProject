@@ -79,33 +79,6 @@
     </table>
     @foreach (var message in Model)
     {
-        <div class="modal fade" id="messageModal-@message.MessageId" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">
-                            @(string.IsNullOrEmpty(message.Subject) ? "(Konusuz)" : message.Subject)
-                        </h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-1"><strong>Gönderen:</strong> @message.SenderName</div>
-                        <div class="mb-1"><strong>E-posta:</strong> <a href="mailto:@message.SenderEmail">@message.SenderEmail</a></div>
-                        <div class="mb-3"><strong>Tarih:</strong> @message.SendDate.ToString("dd.MM.yyyy HH:mm")</div>
-                        <hr />
-                        <p class="mb-0 text-break" style="white-space: pre-line;">@message.MessageDetail</p>
-                    </div>
-                    <div class="modal-footer">
-                        @if (!message.IsRead)
-                        {
-                            <form asp-action="ToggleReadStatus" asp-route-id="@message.MessageId" method="post">
-                                <button type="submit" class="btn btn-success">Okundu Olarak İşaretle</button>
-                            </form>
-                        }
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <partial name="_MessageModal" model="message" />
     }
 </div>

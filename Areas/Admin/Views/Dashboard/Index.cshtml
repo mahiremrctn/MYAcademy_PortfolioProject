@@ -353,7 +353,7 @@
             </div>
         </div>
     </div>
-    <!-- Son mesajlar (statik) -->
+    <!-- Son mesajlar -->
     <div class="db-card">
         <div class="db-title">
             Son Mesajlar
@@ -362,7 +362,7 @@
 
         @foreach (var m in Model.LastMessages)
         {
-            <div class="msg-row">
+            <div class="msg-row" role="button" data-bs-toggle="modal" data-bs-target="#messageModal-@m.MessageId">
                 <div class="avatar">@m.SenderName.Substring(0, 1).ToUpper()</div>
                 <div class="msg-body">
                     <strong>@m.SenderName</strong> ·
@@ -385,6 +385,10 @@
             <p class="text-muted small mb-0">Henüz mesaj yok.</p>
         }
     </div>
+    @foreach (var m in Model.LastMessages)
+    {
+        <partial name="_MessageModal" model="m" />
+    }
 </div>
 
 

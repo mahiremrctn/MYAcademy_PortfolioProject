@@ -32,20 +32,20 @@ namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
                     .Take(5)
                     .ToList(),
                 CategorySummaries = _context.Projects
-    .GroupBy(p => p.Category!.CategoryName)
-    .Select(g => new CategoryProjectCount
-    {
-        CategoryName = g.Key,
-        ProjectCount = g.Count()
-    })
-    .OrderByDescending(c => c.ProjectCount)
-    .ToList(),
+                    .GroupBy(p => p.Category!.CategoryName)
+                    .Select(g => new CategoryProjectCount
+                    {
+                        CategoryName = g.Key,
+                        ProjectCount = g.Count()
+                    })
+                    .OrderByDescending(c => c.ProjectCount)
+                    .ToList(),
 
-                LastProjects = _context.Projects
-    .Include(p => p.Category)
-    .OrderByDescending(p => p.CreatedDate)
-    .Take(3)
-    .ToList()
+                                LastProjects = _context.Projects
+                    .Include(p => p.Category)
+                    .OrderByDescending(p => p.CreatedDate)
+                    .Take(3)
+                    .ToList()
             };
             var startDate = DateTime.Today.AddDays(-6);
 

@@ -27,7 +27,7 @@ namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult ToggleReadStatus(int id)
+        public IActionResult ToggleReadStatus(int id, string? returnUrl)
         {
             var message = _context.Messages.Find(id);
             if (message == null)
@@ -43,6 +43,10 @@ namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
             else
             {
                 TempData["SuccessMessage"] = "Mesaj okunmadı olarak işaretlendi.";
+            }
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return Redirect(returnUrl);
             }
             return RedirectToAction("MessageList");
         }
