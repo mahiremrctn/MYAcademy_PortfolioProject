@@ -85,6 +85,7 @@ namespace MYAcademy_PortfolioProject.Areas.Admin.Controllers
             existingProject.Technologies = project.Technologies;
             existingProject.CategoryId = project.CategoryId;
             existingProject.IsActive = project.IsActive;
+            existingProject.GithubUrl = project.GithubUrl;
             _context.SaveChanges();
             DeleteImage(oldImageUrl);
             TempData["SuccessMessage"] = "Proje başarıyla güncellendi.";
