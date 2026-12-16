@@ -6,7 +6,7 @@ Ana sayfadaki tüm içerikler (karşılama, hakkımda, yetenekler, deneyim, eği
 
 > Bu proje, M&Y Yazılım Akademi 12. dönem portfolyo case çalışması kapsamında geliştirilmiştir.
 
-![Ana Sayfa](docs/screenshots/anasayfa.jpg)
+![Ana Sayfa](docs/screenshots/anasayfa.png)
 
 ## Kullanılan Teknolojiler
 
@@ -57,11 +57,11 @@ Ana sayfadaki tüm içerikler (karşılama, hakkımda, yetenekler, deneyim, eği
 
 | Projeler (kategori filtresi) | Admin Dashboard |
 |---|---|
-| ![Projeler](docs/screenshots/projeler.jpg) | ![Dashboard](docs/screenshots/admin-dashboard.jpg) |
+| ![Projeler](docs/screenshots/projeler.png) | ![Dashboard](docs/screenshots/admin-dashboard.png) |
 
-| Gelen Kutusu: mesaj detayı modalı |
-|---|
-| ![Gelen Kutusu](docs/screenshots/gelen-kutusu-modal.jpg) |
+| Gelen Kutusu: mesaj detayı modalı | Silme onayı (SweetAlert2) |
+|---|---|
+| ![Gelen Kutusu](docs/screenshots/gelen-kutusu-modal.png) | ![Silme Onayı](docs/screenshots/silme-onayi.png) |
 
 ## Öne Çıkan Teknik Konular
 
