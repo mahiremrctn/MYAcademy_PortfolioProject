@@ -21,6 +21,8 @@ namespace MYAcademy_PortfolioProject.NewFolder.ViewComponents.DefaultViewCompone
                 ViewBag.description = value.Description;
                 ViewBag.mainImageUrl = value.MainImageUrl;
             }
+            ViewBag.experienceYears = _context.Abouts.Select(a => a.ExperienceYears).FirstOrDefault();
+            ViewBag.skillCount = _context.Skills.Count();
             return View();
         }
     }

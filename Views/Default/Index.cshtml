@@ -27,7 +27,7 @@
           </p>
           <div class="d-inline-flex align-items-center gap-2 text-white-50 small font-heading">
             <span class="w-12 h-px bg-white-50"></span>
-            <span>Murat Yücedağ — Yazılım Felsefesi</span>
+            <span>Mahir Emre Çetin — Yazılım Felsefem</span>
           </div>
         </div>
       </div>
@@ -42,7 +42,8 @@
       <div class="d-flex flex-column flex-md-row align-items-center justify-content-between pb-4 border-bottom gap-3">
         <div>
           <a class="navbar-brand-custom" href="#home">
-            <span>Murat Yücedağ.</span>
+            <span>Mahir Emre Çetin</span>
+            <span class="dot"></span>
           </a>
           <p class="text-muted small mb-0 mt-1">Kod, yaratıcılık ve sürekli öğrenme.</p>
         </div>
@@ -62,7 +63,7 @@
 
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 gap-2">
         <div class="text-muted small">
-          © 2026 Murat Yücedağ. Tüm hakları saklıdır.
+          © @DateTime.Now.Year Mahir Emre Çetin. Tüm hakları saklıdır.
         </div>
         <div class="d-flex gap-2">
           @await Component.InvokeAsync("_DefaultSocialMediaComponentPartial", new { viewName = "Footer" })
@@ -79,11 +80,10 @@
     // 1. Typewriter Animation for Hero Section
     (function initTypewriter() {
       const phrases = [
-        "Yazılım Geliştiricisi",
-        ".NET Eğitmeni",
-        "Teknoloji İçerik Üreticisi",
-        "Yapay Zeka Meraklısı",
-        "Yazılım Mimarı"
+        "Yazılım Geliştirici",
+        "ASP.NET Core MVC",
+        "Entity Framework Core",
+        "Sürekli Öğrenen Bir Geliştirici"
       ];
       const targetElement = document.getElementById("typewriterText");
       if (!targetElement) return;

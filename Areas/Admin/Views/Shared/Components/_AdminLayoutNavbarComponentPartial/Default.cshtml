@@ -4,41 +4,38 @@
             <i class="bi bi-list"></i>
         </button>
         <div class="breadcrumb-custom">
-            <a href="#"><i class="bi bi-house me-1"></i> Ana Sayfa</a>
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-house me-1"></i> Ana Sayfa</a>
             <span class="separator">/</span>
-            <span class="active-crumb">#</span>
+            <span class="active-crumb">@ViewData["Title"]</span>
         </div>
     </div>
 
     <div class="navbar-right">
-        <!-- Search bar -->
-        <div class="nav-search-box">
-            <i class="bi bi-search"></i>
-            <input type="text" placeholder="Aranacak Kelime..." id="navQuickSearch">
-        </div>
-
         <!-- Quick Action Button -->
-        <button class="btn-quick-add" onclick="openAddModal()">
+        <a asp-area="Admin" asp-controller="Project" asp-action="CreateProject" class="btn-quick-add text-decoration-none">
             <i class="bi bi-plus-lg"></i>
-            <span>Hızlı Ekle</span>
-        </button>
-
-        <!-- Notification Bell -->
-        <a href="javascript:void(0)" class="icon-action-btn" title="Bildirimler" id="notificationBtn">
-            <i class="bi bi-bell"></i>
-            <span class="notification-dot"></span>
+            <span>Yeni Proje</span>
         </a>
 
-        <!-- Messages / Quick Access -->
-        <a href="javascript:void(0)" class="icon-action-btn" title="Mesajlar">
-            <i class="bi bi-chat-left-text"></i>
+        <!-- Unread Messages -->
+        <a asp-area="Admin" asp-controller="Message" asp-action="MessageList" class="icon-action-btn"
+           title="@(ViewBag.UnreadCount > 0 ? ViewBag.UnreadCount + " okunmamış mesaj" : "Gelen Kutusu")">
+            <i class="bi bi-bell"></i>
+            @if (ViewBag.UnreadCount > 0)
+            {
+                <span class="notification-dot"></span>
+            }
+        </a>
+
+        <!-- View Site -->
+        <a asp-area="" asp-controller="Default" asp-action="Index" target="_blank" class="icon-action-btn" title="Siteyi Görüntüle">
+            <i class="bi bi-box-arrow-up-right"></i>
         </a>
 
         <!-- Admin Profile Pill -->
         <div class="nav-profile-pill">
-            <div class="nav-avatar-mini">AK</div>
-            <span class="d-none d-sm-inline font-weight-600" style="font-size:0.825rem; font-weight:600;">Admin</span>
-            <i class="bi bi-chevron-down text-muted" style="font-size: 0.7rem;"></i>
+            <div class="nav-avatar-mini">MÇ</div>
+            <span class="d-none d-sm-inline" style="font-size:0.825rem; font-weight:600;">Admin</span>
         </div>
     </div>
 </header>
