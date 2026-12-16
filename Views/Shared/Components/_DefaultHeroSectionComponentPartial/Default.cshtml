@@ -52,16 +52,27 @@
                         }
                     </div>
 
-                    <!-- Floating Experience Badge -->
-                    <div class="floating-badge floating-badge-bottom">
-                        <div class="skill-icon-box mb-0" style="width: 42px; height: 42px; background: var(--accent-sage-soft); color: var(--accent-sage-dark);">
-                            <i class="bi bi-award-fill"></i>
+                    <!-- Floating Experience Badge: deneyim yılı girilmişse yıl, girilmemişse son deneyim -->
+                    @if (ViewBag.experienceYears > 0 || ViewBag.lastExperience != null)
+                    {
+                        <div class="floating-badge floating-badge-bottom">
+                            <div class="skill-icon-box mb-0" style="width: 42px; height: 42px; background: var(--accent-sage-soft); color: var(--accent-sage-dark);">
+                                <i class="bi bi-award-fill"></i>
+                            </div>
+                            <div>
+                                @if (ViewBag.experienceYears > 0)
+                                {
+                                    <div class="fw-bold font-heading fs-6">@ViewBag.experienceYears+ Yıllık</div>
+                                    <div class="text-muted small">Yazılım Deneyimi</div>
+                                }
+                                else
+                                {
+                                    <div class="fw-bold font-heading fs-6">@ViewBag.lastExperience.Title</div>
+                                    <div class="text-muted small">@ViewBag.lastExperience.CompanyName</div>
+                                }
+                            </div>
                         </div>
-                        <div>
-                            <div class="fw-bold font-heading fs-6">@ViewBag.experienceYears+ Yıllık</div>
-                            <div class="text-muted small">Yazılım Deneyimi</div>
-                        </div>
-                    </div>
+                    }
 
                     <!-- Subtle Top Badge -->
                     <div class="floating-badge floating-badge-top d-none d-sm-flex">

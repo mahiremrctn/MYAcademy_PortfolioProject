@@ -39,8 +39,16 @@
                 <!-- Statistics -->
                 <div class="row g-4 pt-2 pb-4 border-top border-bottom mb-4">
                     <div class="col-4">
-                        <div class="stat-number">@Model.ExperienceYears+</div>
-                        <div class="stat-label">Yıl Deneyim</div>
+                        @if (Model.ExperienceYears > 0)
+                        {
+                            <div class="stat-number">@Model.ExperienceYears+</div>
+                            <div class="stat-label">Yıl Deneyim</div>
+                        }
+                        else
+                        {
+                            <div class="stat-number">@ViewBag.SkillsCount</div>
+                            <div class="stat-label">Yetenek</div>
+                        }
                     </div>
                     <div class="col-4">
                         <div class="stat-number">@ViewBag.ProjectsCount</div>

@@ -15,6 +15,7 @@ namespace MYAcademy_PortfolioProject.NewFolder.ViewComponents.DefaultViewCompone
             var about = _context.Abouts.FirstOrDefault();
             ViewBag.ProjectsCount = _context.Projects.Count(p=>p.IsActive);
             ViewBag.CategoriesCount = _context.Categories.Count();
+            ViewBag.SkillsCount = _context.Skills.Count();
             return View(about);
         }
     }

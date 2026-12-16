@@ -28,7 +28,7 @@
             <span asp-validation-for="Description" class="text-danger"></span>
         </div>
         <div class="mb-3">
-            <label asp-for="ExperienceYears" class="form-label">Deneyim Yılı</label>
+            <label asp-for="ExperienceYears" class="form-label">Deneyim Yılı <span class="text-muted small">(0 girilirse sitede yıl yerine son deneyim ve yetenek sayısı gösterilir)</span></label>
             <input asp-for="ExperienceYears" class="form-control" min="0" max="60" />
             <span asp-validation-for="ExperienceYears" class="text-danger"></span>
         </div>
