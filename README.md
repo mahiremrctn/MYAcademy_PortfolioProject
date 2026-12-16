@@ -127,11 +127,6 @@ Views/                  Ana sayfa ve bileşen view'ları
 wwwroot/images/         Yüklenen görseller
 ```
 
-## Bilinen Sınırlamalar ve Geliştirme Fikirleri
-- Admin paneli için kimlik doğrulama (ASP.NET Core Identity) henüz eklenmedi.
-- Bağlantı dizesi `appsettings.json`'a taşınabilir.
-- Projeler için canlı demo linki ve detay sayfası eklenebilir.
-
 ## Geliştirici
 
 **Mahir Emre Çetin** · [GitHub](https://github.com/mahiremrctn)
