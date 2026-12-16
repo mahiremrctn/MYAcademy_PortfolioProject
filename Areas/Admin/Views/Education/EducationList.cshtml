@@ -46,7 +46,7 @@
                         <span class="badge bg-secondary">Pasif</span>
                     }
                 </td>
-                <td>
+                <td class="text-nowrap">
                     <a asp-action="UpdateEducation" asp-route-id="@education.EducationId" class="btn btn-sm btn-success">Güncelle</a>
                     <form asp-action="DeleteEducation" asp-route-id="@education.EducationId" method="post" style="display:inline;"
                           class="delete-form" data-message="Bu eğitim bilgisi kalıcı olarak silinecek.">

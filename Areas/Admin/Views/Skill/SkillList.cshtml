@@ -39,7 +39,7 @@
                     </div>
                     <small class="text-muted">@skill.Level%</small>
                 </td>
-                <td>
+                <td class="text-nowrap">
                     <a asp-action="UpdateSkill" asp-route-id="@skill.SkillId" class="btn btn-sm btn-success">Güncelle</a>
                     <form asp-action="DeleteSkill" asp-route-id="@skill.SkillId" method="post" style="display:inline;"
                           class="delete-form" data-message="Bu yetenek kalıcı olarak silinecek.">

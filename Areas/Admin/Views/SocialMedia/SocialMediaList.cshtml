@@ -36,7 +36,7 @@
                         <span class="badge bg-secondary">Pasif</span>
                     }
                 </td>
-                <td>
+                <td class="text-nowrap">
                     <a asp-action="UpdateSocialMedia" asp-route-id="@socialMedia.SocialMediaId" class="btn btn-sm btn-success">Güncelle</a>
                     <form asp-action="DeleteSocialMedia" asp-route-id="@socialMedia.SocialMediaId" method="post" style="display:inline;"
                           class="delete-form" data-message="Bu sosyal medya hesabı kalıcı olarak silinecek.">

@@ -46,7 +46,7 @@
                         <span class="badge bg-secondary">Pasif</span>
                     }
                 </td>
-                <td>
+                <td class="text-nowrap">
                     <a asp-action="UpdateExperience" asp-route-id="@experience.ExperienceId" class="btn btn-sm btn-success">Güncelle</a>
                     <form asp-action="DeleteExperience" asp-route-id="@experience.ExperienceId" method="post" style="display:inline;"
                           class="delete-form" data-message="Bu deneyim kalıcı olarak silinecek.">

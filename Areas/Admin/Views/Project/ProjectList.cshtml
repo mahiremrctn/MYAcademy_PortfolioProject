@@ -47,7 +47,7 @@
                         <span class="badge bg-secondary">Pasif</span>
                     }
                 </td>
-                <td>
+                <td class="text-nowrap">
                     <a asp-action="UpdateProject" asp-route-id="@project.ProjectId" class="btn btn-sm btn-success">Güncelle</a>
                     <form asp-action="DeleteProject" asp-route-id="@project.ProjectId" method="post" style="display:inline;"
                           class="delete-form" data-message="Bu proje kalıcı olarak silinecek.">
